@@ -53,6 +53,7 @@ const seedData={"1": {"photo": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABA
 const data=JSON.parse(localStorage.getItem('ourdec_data')||'null')||seedData;
 const calendar=document.getElementById('calendar'),modal=document.getElementById('modal');
 function canOpen(n){return preview || (isDec && n<=now.getDate())}
+let editPicturesMode=false;
 function render(){
  calendar.innerHTML='';
  for(let n=1;n<=days;n++){
@@ -61,7 +62,7 @@ function render(){
   if(data[n]?.photo||data[n]?.quote)b.classList.add('opened');
   if(isDec&&n===now.getDate())b.classList.add('today');
   b.innerHTML=`<span class="bow">🎀</span><span class="number">${n}</span><span class="orn">${data[n]?.photo||data[n]?.quote?'♥':'❄'}</span>`;
-  b.onclick=()=>openDay(n);calendar.appendChild(b);
+  b.onclick=()=>{if(editPicturesMode){openDay(n,true);document.getElementById('edit').classList.add('show');document.getElementById('modalTitle').textContent='Personalize Day '+n+' ♡';return;}openDay(n);};calendar.appendChild(b);
  }
  document.getElementById('preview').textContent='Preview mode: '+(preview?'ON':'OFF');
 }
@@ -77,7 +78,7 @@ function openDay(n,forceEdit=false){
  document.getElementById('edit').classList.remove('show');modal.classList.add('show');
 }
 document.getElementById('preview').onclick=()=>{preview=!preview;render()};
-document.getElementById('editall').onclick=()=>{preview=false;render();openDay(1,true);document.getElementById('edit').classList.add('show');document.getElementById('modalTitle').textContent='Personalize Day 1 ♡';};
+document.getElementById('editall').onclick=()=>{editPicturesMode=!editPicturesMode;document.getElementById('editall').textContent=editPicturesMode?'Exit picture editing':'Edit gifts & photos';render();if(editPicturesMode)alert('Picture editing mode: tap a day to edit it. This does not unlock days for viewing.');};
 document.getElementById('customize').onclick=()=>document.getElementById('edit').classList.toggle('show');
 document.getElementById('photoInput').onchange=e=>{
  const f=e.target.files[0];if(!f)return;
