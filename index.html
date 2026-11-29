@@ -77,7 +77,7 @@ function openDay(n,forceEdit=false){
  document.getElementById('edit').classList.remove('show');modal.classList.add('show');
 }
 document.getElementById('preview').onclick=()=>{preview=!preview;render()};
-document.getElementById('editall').onclick=()=>{openDay(1,true);document.getElementById('edit').classList.add('show');document.getElementById('modalTitle').textContent='Personalize Day 1 ♡';};
+document.getElementById('editall').onclick=()=>{preview=false;render();openDay(1,true);document.getElementById('edit').classList.add('show');document.getElementById('modalTitle').textContent='Personalize Day 1 ♡';};
 document.getElementById('customize').onclick=()=>document.getElementById('edit').classList.toggle('show');
 document.getElementById('photoInput').onchange=e=>{
  const f=e.target.files[0];if(!f)return;
